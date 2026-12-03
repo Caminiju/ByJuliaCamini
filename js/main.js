@@ -43,3 +43,27 @@ document.querySelectorAll('.reveal').forEach((el, i) => {
   el.style.transitionDelay = `${(i % 4) * 80}ms`;
   io.observe(el);
 });
+
+// Todos os sistemas: filtro por área + "ver todos"
+const sysGrid = document.getElementById('sysGrid');
+if (sysGrid) {
+  const cards = [...sysGrid.querySelectorAll('.sys')];
+  const chips = [...document.querySelectorAll('.sys-chip')];
+  const more = document.getElementById('sysMore');
+  const LIMIT = 8;
+  let area = '', expanded = false;
+  const render = () => {
+    const match = cards.filter(c => !area || c.dataset.area === area);
+    const limit = (area || expanded) ? Infinity : LIMIT;
+    cards.forEach(c => c.classList.add('is-hidden'));
+    match.slice(0, limit).forEach(c => c.classList.remove('is-hidden'));
+    more.parentElement.hidden = match.length <= limit;
+  };
+  chips.forEach(ch => ch.addEventListener('click', () => {
+    chips.forEach(c => c.classList.toggle('is-on', c === ch));
+    area = ch.dataset.area;
+    render();
+  }));
+  more.addEventListener('click', () => { expanded = true; render(); });
+  render();
+}
