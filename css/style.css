@@ -283,7 +283,7 @@ ol, ul { list-style: none; }
 .tile:hover, .tile:focus-visible { border-color: var(--accent); }
 .tile:hover img, .tile:focus-visible img { transform: scale(1.06); filter: blur(2px) saturate(.8); }
 .tile:hover .tile__overlay, .tile:focus-visible .tile__overlay { opacity: 1; transform: none; }
-.tile:hover .tile__chip, .tile:focus-visible .tile__chip { opacity: 0; transform: translateY(8px); }
+.tile:hover .tile__chip, .tile:focus-visible .tile__chip { opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .12s, transform .12s, visibility 0s .12s; }
 .tile:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
 
 /* tile do app (sem print: fundo desenhado com o celular) */
@@ -473,3 +473,39 @@ ol, ul { list-style: none; }
   .process li { border-radius: 16px; padding: 12px 18px; }
   .big-spark { width: 110px; right: -30px; }
 }
+
+/* =========================================================
+   TODOS OS SISTEMAS — filtro + grade compacta
+   ========================================================= */
+.sys-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.sys-chip {
+  font: 500 12px var(--mono); letter-spacing: .02em; color: var(--muted);
+  background: var(--card); border: 1px solid var(--line); border-radius: 99px;
+  padding: 7px 14px; cursor: pointer; transition: color .2s, border-color .2s, background .2s;
+}
+.sys-chip b { color: var(--text); font-weight: 600; margin-left: 4px; }
+.sys-chip:hover { color: var(--text); border-color: var(--accent-2); }
+.sys-chip.is-on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.sys-chip.is-on b { color: #fff; }
+
+.sys-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.sys {
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 10px 14px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+  transition: transform .3s, border-color .3s, background .3s;
+}
+.sys:hover, .sys:focus-visible { transform: translateY(-4px); border-color: var(--accent-2); background: rgba(47,84,255,.06); }
+.sys__shot { display: block; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 8px; background: #070918; margin-bottom: 6px; }
+.sys__shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.sys:hover .sys__shot img { transform: scale(1.05); }
+.sys__area { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); padding: 0 4px; }
+.sys h3 { font-size: 15px; font-weight: 600; line-height: 1.3; padding: 0 4px; }
+.sys p { font-size: 13px; line-height: 1.5; color: var(--muted); padding: 0 4px; flex: 1; }
+.sys__url { font-size: 10.5px; color: var(--muted); padding: 4px 4px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sys:hover .sys__url { color: var(--accent-2); }
+.sys.is-hidden { display: none; }
+.sys-more { display: flex; justify-content: center; margin-top: 26px; }
+.sys-more[hidden] { display: none; }
+
+@media (max-width: 1024px) { .sys-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px)  { .sys-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } .sys p { display: none; } }
